@@ -4,7 +4,14 @@ When programming, our main goals are:
 1. To obtain correct results
 2. To minimize the development time
 
-The present document outlines a policy aimed at attaining these goals. 
+The present document outlines a policy aimed at attaining these goals. Although reflective programmers would arrive at these conclusions eventually on their own, they are presented here so that the reader learns how to program in a smart way without having to first suffer too much pain. 
+
+A typical image to keep in mind is captured by the following example, where two programmers are asked to separately carry out the same project. Suppose that, at the end, both projects work correctly. The programmers spent their time as follows:
+
+- Programmer A: 3 h coding, 7 hours debugging
+- Programmer B: 3.5 h coding, 1.5 hours debugging
+
+Which programmer would you like to be? The policy described here is intended to help you code in the "smart way" so that you can be more like Programmer B.
 
 # General Programming Best-Practices
 
@@ -97,6 +104,15 @@ Coding efficiently, meaning well and fast, is a skill that is acquired with expe
 * It forces us to think and phrase what a function will do. This has several implications:
     - After writing the header, we have a clear direction in mind and our movements will be oriented in a single direction, i.e., we move in a straight line. If, instead, we think what to do while coding, we tend to wander around and it will typically take longer time to arrive at our destination. 
     - If what the function does is difficult to describe, meaning that it takes more than one or two sentences, it is a symptom that we are not structuring well our code. What this function is supposed to do may perhaps be done by several smaller functions. This leads to a healthier code. 
+
+* It serves as a "contract" between the user and the function. In practice, the word debugging means "locating an error". If a function that is involved in an error has such a contract, the set of possibilities reduces to two:
+    - The function is correctly invoked: in this case, the error must be inside the function.
+    - The function is incorrectly invoked: in this case, the error is outside the function. 
+
+    On the contrary, if no "contract" exists, so it is unclear what the function is supposed to do, then the error can be anywhere.
+
+* It allows the programmer to know what a function does without reading its code. It takes one minute to write a header when we code a function since we know, at that point in time, what the function does. However, finding out what a function does after several weeks may take a much longer time, which therefore negatively affects efficiency. Let alone the implications regarding collaboration with other users.
+
 
 Private vs. public
 
