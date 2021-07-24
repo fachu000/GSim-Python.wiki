@@ -85,13 +85,21 @@ def mat_argmax(m_A):
 ```
 is totally fine. One need not say that `m_A` is an `np.ndarray` (the programmer knows it), what is its shape (not relevant), or what is the number of dimensions (since it is said to be a matrix, `m_A.ndim` must be 2).
 
-
 Sometimes, if what the function does can be directly understood by the naming of the function and arguments, no header may be needed. E.g.:
 ```python
 def dbm_to_watt(array):
     return 10**((array - 30) / 10)
 ```
 Other times, the header is even longer than the function itself. 
+
+
+Coding efficiently, meaning well and fast, is a skill that is acquired with experience. Writing a short header contributes towards this purpose for various reasons:
+* It forces us to think and phrase what a function will do. This has several implications:
+    - After writing the header, we have a clear direction in mind and our movements will be oriented in a single direction, i.e., we move in a straight line. If, instead, we think what to do while coding, we tend to wander around and it will typically take longer time to arrive at our destination. 
+    - If what the function does is difficult to describe, meaning that it takes more than one or two sentences, it is a symptom that we are not structuring well our code. What this function is supposed to do may perhaps be done by several smaller functions. This leads to a healthier code. 
+
+Private vs. public
+
 
 ## Paragraphs and Sections
 
