@@ -63,7 +63,35 @@ Several crucial aspects are outlined below:
 
 When we are beginners, we usually jump into writing code before thinking much. At some point, we all said "one day, when I have time, I will document this code". But, as we know, that day never came for any, or at least most, of our projects. 
 
-The above view embodies what could be termed the "barbarian" style: we first code and then we write about what we coded. However, as common sense suggests, most of the times it is preferable to first think and then do. We first design a house, then we build it. 
+The above view embodies what could be termed the "barbarian" style: we first code and then we write about what we coded. However, as common sense suggests, most of the times it is preferable to first think and then do. We first design a house, then we build it.
+
+This indicates that, when we create a function, the first thing that we write should be the header. It does not need to be long, but it should indicate what the function will do. A good header:
+* is as short as possible,
+* it specifies the input and output arguments, preferably their types and shapes if not obvious,
+* it briefly describes the relation between the input and the outputs, i.e., *what* the function does. *How* the function does it is not mentioned unless necessary. 
+
+The header need not say everything explicitly. Since it is written for programmers, you do not need to say "everything" in every header. For example, the header of this function
+```python
+def mat_argmax(m_A):
+    """ returns tuple with indices of max entry of matrix m_A"""
+
+    num_cols = m_A.shape[1]
+    assert m_A.ndim == 2
+
+    ind = np.argmax(m_A)
+    row = ind // num_cols
+    col = ind % num_cols
+    return (row, col)
+```
+is totally fine. One need not say that `m_A` is an `np.ndarray` (the programmer knows it), what is its shape (not relevant), or what is the number of dimensions (since it is said to be a matrix, `m_A.ndim` must be 2).
+
+
+Sometimes, if what the function does can be directly understood by the naming of the function and arguments, no header may be needed. E.g.:
+```python
+def dbm_to_watt(array):
+    return 10**((array - 30) / 10)
+```
+Other times, the header is even longer than the function itself. 
 
 - Variable naming 
 
