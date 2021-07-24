@@ -99,6 +99,7 @@ def dbm_to_watt(array):
 ```
 Other times, the header is even longer than the function itself. 
 
+Sometimes, a header may not be even necessary. This often occurs with private methods or local functions if we are sure that they are invoked only in one place and we are sure that in the future they will not be invoked from other places. As a general rule, if the name of a function does not start with a single underscore "_" (which means that the function is private) or the function is not local, then it must have a header.
 
 Coding efficiently, meaning well and fast, is a skill that is acquired with experience. Writing a short header contributes towards this purpose for various reasons:
 * It forces us to think and phrase what a function will do. This has several implications:
@@ -113,8 +114,6 @@ Coding efficiently, meaning well and fast, is a skill that is acquired with expe
 
 * It allows the programmer to know what a function does without reading its code. It takes one minute to write a header when we code a function since we know, at that point in time, what the function does. However, finding out what a function does after several weeks may take a much longer time, which therefore negatively affects efficiency. Let alone the implications regarding collaboration with other users.
 
-
-Private vs. public
 
 
 ## Paragraphs and Sections
