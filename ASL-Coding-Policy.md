@@ -23,7 +23,9 @@ We adhere to the general principles of good and healthy coding known by any expe
 
 # Defensive Programming
 
-The following is the most important rule that we need to follow: **Our code should either return a correct result or raise an error.**
+The following is the most important rule that we need to follow: 
+
+    Our code should either return a correct result or raise an error.
 
 Consider the following example:
 ```python
