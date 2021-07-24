@@ -47,6 +47,14 @@ def rx_power(tx_power, distance, wavelength, gain_tx, gain_rx):
 ```
 If, instead of typing `rx_power(120, 30, 0.1, 1, 1)`, the user types `rx_power(120, 0.1, 30, 1, 1)`, the result will be incorrect and no error will be raised. A safer way of invoking this function would therefore be `rx_power(distance=30, tx_power=120, wavelength=0.1, gain_rx=1, gain_tx=1)`.
 
+# Readability
+
+- Documentation
+
+- Variable naming 
+
+prefixes...
+
 # Code Organization
 
 Configuration vs. code
