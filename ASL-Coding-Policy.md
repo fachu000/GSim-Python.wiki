@@ -35,8 +35,18 @@ Here, the user of function `residual` obtains two different results. The first o
 
 ```python
 def residual(b):
+    assert b.ndim == 1
     return np.linalg.norm(A@x-b)
 ```
+which raises an error if the function is invoked incorrectly. A good practice in general is to write **input checks** in the functions that we code. This does not mean that we need to check everything, but when debugging, if you find that an error was caused inside a function because the arguments were not passed properly, add an input check to easily locate a similar error in the future. 
 
+A common source of errors is when the user passes the parameters in an inappropriate order. Consider the function
+```python
+def rx_power(tx_power, distance, wavelength, gain_tx, gain_rx):
+    return tx_power + gain_tx + gain_rx - 20*np.log10(4*np.pi*distance/wavelength)
+```
+If, instead of typing `rx_power(120, 30, 0.1, 1, 1)`, the user types `rx_power(120, 0.1, 30, 1, 1)`, the result will be incorrect and no error will be raised. A safer way of invoking this function would therefore be `rx_power(distance=30, tx_power=120, wavelength=0.1, gain_rx=1, gain_tx=1)`.
 
 # Code Organization
+
+Configuration vs. code
