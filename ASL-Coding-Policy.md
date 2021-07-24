@@ -118,15 +118,87 @@ Coding efficiently, meaning well and fast, is a skill that is acquired with expe
 
 ## Paragraphs and Sections
 
+A good programmer has a top-down perspective of the code. This structure should be reflected in the code organization inside a function. Thus, one organizes the code in "chunks" or paragraphs or even sections separated by an empty line. Each of them may start with a comment which quickly let us see what is done there without having to read the code inside. Observe in the following example how clean the resulting code is:
+
+```python
+    def plot(self):
+        """Adds a rectangle per side of the building to the current figure.  """
+
+        def high(pt):
+            return np.array([pt[0], pt[1], self.height])
+
+        def lateral_face(pt1, pt2):
+            return np.array([
+                [high(pt1), high(pt2)],
+                [pt1, pt2],
+            ])
+
+        def plot_face(face):
+            mlab.mesh(face[..., 0], face[..., 1], face[..., 2])
+            mlab.mesh(face[..., 0],
+                      face[..., 1],
+                      face[..., 2],
+                      representation='wireframe',
+                      color=(0, 0, 0))
+
+        # Top face
+        face = np.array([
+            [high(self.nw_corner), high(self.ne_corner)],
+            [high(self.sw_corner), high(self.se_corner)],
+        ])
+        plot_face(face)
+
+        # West face
+        face = lateral_face(self.nw_corner, self.sw_corner)
+        plot_face(face)
+
+        # North face
+        face = lateral_face(self.nw_corner, self.ne_corner)
+        plot_face(face)
+
+        # East face
+        face = lateral_face(self.ne_corner, self.se_corner)
+        plot_face(face)
+
+        # South face
+        face = lateral_face(self.sw_corner, self.se_corner)
+        plot_face(face)
+
+```
+
 ## Variable Naming 
 
 Proper variable naming saves from plenty of trouble. For example, in `rx_power` above, the user may pass the arguments in natural units, while the function expects them to be in dB-units. This can lead to wrong results. A way of reducing the probability of these mistakes is by naming the variables in such a way that they accurately convey their meaning, for example:
+```python
+def rx_power(tx_dbpower, distance, wavelength, dbgain_tx, dbgain_rx):
+    return tx_dbpower + dbgain_tx+ dbgain_rx - 20*np.log10(4*np.pi*distance/wavelength)
+```
+
+To speed up coding, a good naming approach should also be systematic. Observe that, in the above example, "tx" is sometimes at the beginning and other times at the end. Thus, a more appropriate naming would be as follows:
 ```python
 def rx_power(tx_dbpower, distance, wavelength, tx_dbgain, rx_dbgain):
     return tx_dbpower + tx_dbgain+ rx_dbgain - 20*np.log10(4*np.pi*distance/wavelength)
 ```
 
-prefixes...
+When dealing with linear algebra, or in general with math that involves vectors and matrices, it is recommendable to write a prefix that indicates whether a variable is a vector or a matrix. This avoids many typical bugs. For example, if one writes `a + b` and `a` is a matrix whereas `b` is a vector, then we are probably trying to do something different from what we are actually doing, but Python will just broadcast the vector into a matrix and silently do the wrong thing. In turn, with a proper naming, writing `m_A + v_b` will immediately bring this fact to our attention and we would realize what is going on at the moment of coding. 
+
+Another example is as follows:
+```python
+    for i in range(n):
+        process_measurements(data[n])
+```
+In the above example, there is a bug: the programmer wanted to write `process_measurements(data[i])`. However, this mistake is not clearly noticeable and will not result in an error, yet the results would be wrong. A more sensible approach would be as follows:
+```python
+    for ind_sensor in range(num_sensors):
+        process_measurements(data[ind_sensor])
+```
+Observe that the probability of making a mistake by adopting this naming is much lower. 
+
+The same example also allows us to illustrate one more practical consideration: it is likely that, in a certain paper, the total number of sensors is `N` and the authors use  `i` to index sensors. However, naming variables according to mathematical notation on a paper is not a good idea. It is typically the case that we change notation while writing a paper, meaning e.g. that what was `N` now is `M`, what was `M` now is `L`, and what was `P` now is `N`. If we come back to our code and we did not name variables in a *meaningful* fashion, our code would now be very difficult to understand. Thus, we prefer names such as `num_sources`, `num_gridpoints`, `ind_gridpoint`, etc. 
+
+Needless to say that names such as `aux`, `aux_aux`, `variable`, etc are strongly discouraged. 
+
+Similar considerations apply to functions. So names such as `path_loss` are more appropriate than `f` or `l`. 
 
 # Code Organization
 
