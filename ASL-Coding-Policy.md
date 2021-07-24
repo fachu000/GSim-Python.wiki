@@ -17,4 +17,26 @@ We adhere to the general principles of good and healthy coding known by any expe
 
 # Defensive Programming
 
+The following is the most important rule that we need to follow: **Our code should either return a correct result or raise an error.**
+
+Consider the following example:
+```python
+
+A = np.random.random((4,5))
+x = np.random.random((5,))
+def residual(b):
+    return np.linalg.norm(A@x-b)
+
+print(residual( np.ones((4,1)) ))  # output = 3.3187837978733326
+print(residual( np.ones((4,)) ))   # output = 1.6593918989366663
+
+```
+Here, the user of function `residual` obtains two different results. The first one is wrong, the second one is correct. Since it is very likely that the user may sooner or later invoke this function in the first (incorrect) way, the way the `residual` must be coded is, for example, 
+
+```python
+def residual(b):
+    return np.linalg.norm(A@x-b)
+```
+
+
 # Code Organization
