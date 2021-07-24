@@ -38,7 +38,7 @@ def residual(b):
     assert b.ndim == 1
     return np.linalg.norm(A@x-b)
 ```
-which raises an error if the function is invoked incorrectly. A good practice in general is to write **input checks** in the functions that we code. This does not mean that we need to check everything, but when debugging, if you find that an error was caused inside a function because the arguments were not passed properly, add an input check to easily locate a similar error in the future. 
+which raises an error if the function is invoked incorrectly. A good practice in general is to write **input checks** in the functions that we code. This does not mean that we need to check everything all the time but, when debugging, if you find that an error was caused inside a function because the arguments were not passed properly, just add an input check to easily locate a similar error in the future and save debugging time. 
 
 A common source of errors is when the user passes the parameters in an inappropriate order. Consider the function
 ```python
@@ -49,9 +49,29 @@ If, instead of typing `rx_power(120, 30, 0.1, 1, 1)`, the user types `rx_power(1
 
 # Readability
 
-- Documentation
+Readable code is easy to 
+* understand
+* debug
+* read by other people, in particular collaborators
+* maintain
+
+Think that you will be reading functions and classes that you coded weeks or months before. If you need to spend several hours trying to find out what they do, your development time will unnecessarily increase. Besides, it is likely that you do not fully understand its functionality and details. 
+
+Several crucial aspects are outlined below:
+
+## Documentation
+
+When we are beginners, we usually jump into writing code before thinking much. At some point, we all said "one day, when I have time, I will document this code". But, as we know, that day never came for any, or at least most, of our projects. 
+
+The above view embodies what could be termed the "barbarian" style: we first code and then we write about what we coded. However, as common sense suggests, most of the times it is preferable to first think and then do. We first design a house, then we build it. 
 
 - Variable naming 
+
+Proper variable naming saves from plenty of trouble. For example, in `rx_power` above, the user may pass the arguments in natural units, while the function expects them to be in dB-units. This can lead to wrong results. A way of reducing the probability of these mistakes is by naming the variables in such a way that they accurately convey their meaning, for example:
+```python
+def rx_power(tx_dbpower, distance, wavelength, tx_dbgain, rx_dbgain):
+    return tx_dbpower + tx_dbgain+ rx_dbgain - 20*np.log10(4*np.pi*distance/wavelength)
+```
 
 prefixes...
 
