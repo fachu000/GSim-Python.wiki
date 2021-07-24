@@ -194,7 +194,7 @@ In the above example, there is a bug: the programmer wanted to write `process_me
 ```
 Observe that the probability of making a mistake by adopting this naming is much lower. 
 
-The same example also allows us to illustrate one more practical consideration: it is likely that, in a certain paper, the total number of sensors is `N` and the authors use  `i` to index sensors. However, naming variables according to mathematical notation on a paper is not a good idea. It is typically the case that we change notation while writing a paper, meaning e.g. that what was `N` now is `M`, what was `M` now is `L`, and what was `P` now is `N`. If we come back to our code and we did not name variables in a *meaningful* fashion, our code would now be very difficult to understand. Thus, we prefer names such as `num_sources`, `num_gridpoints`, `ind_gridpoint`, etc. 
+The same example also allows us to illustrate one more practical consideration: it is likely that, in a certain paper, the total number of sensors is `N` and the authors use  `i` to index sensors. However, naming variables according to mathematical notation on a paper is not a good idea. It is typically the case that we change notation while writing a paper, meaning e.g. that what was `N` now is `M`, what was `M` now is `L`, and what was `P` now is `N`. If we come back to our code after a couple of days working on a paper and the code does not use variables with a *meaningful* name, it would be almost unreadable for us. Thus, we prefer names such as `num_sources`, `num_gridpoints`, `ind_gridpoint`, etc, which do not change even when the notation in the paper is modified.
 
 Needless to say that names such as `aux`, `aux_aux`, `variable`, etc are strongly discouraged. 
 
@@ -202,4 +202,17 @@ Similar considerations apply to functions. So names such as `path_loss` are more
 
 # Code Organization
 
-Configuration vs. code
+As researchers, we usually develop our own simulation code. Following the general programming principle of separating functionality from configuration, GSim is designed in such a way that the configuration part is in experiment functions in an experiment module inside the folder `experiments`, whereas the rest of the modules implement the simulation functionality. 
+
+Experiment functions perform the following actions:
+1. Set the parameters of the experiment, e.g., transmit power, number of receivers, number of samples, etc. 
+2. Instantiate the appropriate objects and invoke the required simulation functions.
+3. Plot the results or create a table.
+
+This means that to run an experiment, one should **never ever** have to modify something in the code outside the experiment function. We cannot go to the code of the simulator and change one parameter, comment one line, etc. All outside code must be **the same** regardless of which experiment we execute. Note that, otherwise, it is extremely easy to obtain wrong results and mess up somebody else's experiments. 
+
+Finally, the simulation code outside the experiment file must be properly organized using the standard principles of OOP. For example, note that whenever certain functionality is specific to a subclass, it not be implemented in the parent class. Conversely, whenever a certain functionality pertains to a certain class, it should not be implemented in a subclass. 
+
+# Conclusion
+
+The points raised here are, for the most part, imposed by common sense. Just try to be smart when coding and also respectful to your collaborators. 
