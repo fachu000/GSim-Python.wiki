@@ -37,14 +37,14 @@ print(residual( np.ones((4,1)) ))  # output = 3.3187837978733326
 print(residual( np.ones((4,)) ))   # output = 1.6593918989366663
 
 ```
-Here, the user of function `residual` obtains two different results. The first one is wrong, the second one is correct. Since it is very likely that the user may sooner or later invoke this function in the first (incorrect) way, the way the `residual` must be coded is, for example, 
+Here, the user of function `residual` obtains two different results. The first one is wrong, the second one is correct. Since it is very likely that the user may sooner or later invoke this function in the first (incorrect) way, the way function `residual` must be coded is, for example, 
 
 ```python
 def residual(b):
     assert b.ndim == 1
     return np.linalg.norm(A@x-b)
 ```
-which raises an error if the function is invoked incorrectly. A good practice in general is to write **input checks** in the functions that we code. This does not mean that we need to check everything all the time but, when debugging, if you find that an error was caused inside a function because the arguments were not passed properly, just add an input check to easily locate a similar error in the future and save debugging time. 
+which raises an error if it is invoked incorrectly. A good practice in general is to write **input checks** in the functions that we code. This does not mean that we need to check everything all the time but, when debugging, if you find that an error was caused inside a function because the arguments were not passed properly, just add an input check to easily locate a similar error in the future and save debugging time. 
 
 A common source of errors is when the user passes the parameters in an inappropriate order. Consider the function
 ```python
