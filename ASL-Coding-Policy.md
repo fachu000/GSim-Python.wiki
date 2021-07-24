@@ -93,7 +93,9 @@ def dbm_to_watt(array):
 ```
 Other times, the header is even longer than the function itself. 
 
-- Variable naming 
+## Paragraphs and Sections
+
+## Variable Naming 
 
 Proper variable naming saves from plenty of trouble. For example, in `rx_power` above, the user may pass the arguments in natural units, while the function expects them to be in dB-units. This can lead to wrong results. A way of reducing the probability of these mistakes is by naming the variables in such a way that they accurately convey their meaning, for example:
 ```python
