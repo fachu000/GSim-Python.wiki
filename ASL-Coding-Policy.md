@@ -176,7 +176,7 @@ A good programmer has a top-down perspective of the code. This structure should 
 
 ## Variable Naming 
 
-Proper variable naming saves from plenty of trouble. For example, in `rx_power` above, the user may pass the arguments in natural units, while the function expects them to be in dB-units. This can lead to wrong results. A way of reducing the probability of these mistakes is by naming the variables in such a way that they accurately convey their meaning, for example:
+Proper variable naming saves plenty of trouble. For example, in `rx_power` above, the user may pass the arguments in natural units, while the function expects them to be in dB-units. This can lead to wrong results. A way of reducing the probability of these mistakes is by naming the variables in such a way that they accurately convey their meaning, for example:
 ```python
 def rx_power(tx_dbpower, dbgain_tx, dbgain_rx, distance, wavelength):
     return tx_dbpower + dbgain_tx+ dbgain_rx - 20*np.log10(4*np.pi*distance/wavelength)
