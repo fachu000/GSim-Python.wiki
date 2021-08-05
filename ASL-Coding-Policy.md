@@ -50,10 +50,17 @@ which raises an error if it is invoked incorrectly. A good practice in general i
 
 A common source of errors is when the user passes the parameters in an inappropriate order. Consider the function
 ```python
-def rx_power(tx_power, distance, wavelength, gain_tx, gain_rx):
+def rx_power(tx_power, gain_tx, gain_rx, distance, wavelength):
     return tx_power + gain_tx + gain_rx - 20*np.log10(4*np.pi*distance/wavelength)
 ```
-If, instead of typing `rx_power(120, 30, 0.1, 1, 1)`, the user types `rx_power(120, 0.1, 30, 1, 1)`, the result will be incorrect and no error will be raised. A safer way of invoking this function would therefore be `rx_power(distance=30, tx_power=120, wavelength=0.1, gain_rx=1, gain_tx=1)`.
+If, instead of typing `rx_power(120, 1, 1, 30, 0.1)`, the user types `rx_power(120, 1, 1, 0.1, 30)`, the result will be incorrect and no error will be raised. A safer way of invoking this function would therefore be `rx_power(distance=30, tx_power=120, wavelength=0.1, gain_rx=1, gain_tx=1)`.
+
+Another argument to advocate the syntax `rx_power(distance=30, tx_power=120, wavelength=0.1, gain_rx=1, gain_tx=1)` over `rx_power(120, 1, 1, 30, 0.1)` is that it is very likely that at some point we wish to assign default values to certain arguments. For example, one would replace the above function definition with
+```python
+def rx_power(tx_power, distance, wavelength, gain_tx=0, gain_rx=0):
+    return tx_power + gain_tx + gain_rx - 20*np.log10(4*np.pi*distance/wavelength)
+```
+Note that in order to assign default values to the arguments `gain_tx` and `gain_rx`, we needed to place them at the end. This is because positional arguments always precede keyword arguments. With this change, if one has used the syntax `rx_power(120, 1, 1, 30, 0.1)` at multiple places of the code, these invocations need to be changed. If we forget to change one of them, then our code will return wrong results without raising any error.
 
 # Readability
 
@@ -75,8 +82,8 @@ The above view embodies what could be termed the "barbarian" style: we first cod
 
 This indicates that, when we create a function, the first thing that we write should be the header. It does not need to be long, but it should indicate what the function will do. A good header:
 * is as short as possible,
-* it specifies the input and output arguments, preferably their types and shapes if not obvious,
-* it briefly describes the relation between the input and the outputs, i.e., *what* the function does. *How* the function does it is not mentioned unless necessary. 
+* specifies the input and output arguments, preferably their types and shapes if not obvious,
+* briefly describes the relation between the input and the outputs, i.e., *what* the function does. *How* the function does it is not mentioned unless necessary. 
 
 The header need not say everything explicitly. Since it is written for programmers, you do not need to say "everything" in every header. For example, the header of this function
 ```python
@@ -171,13 +178,13 @@ A good programmer has a top-down perspective of the code. This structure should 
 
 Proper variable naming saves from plenty of trouble. For example, in `rx_power` above, the user may pass the arguments in natural units, while the function expects them to be in dB-units. This can lead to wrong results. A way of reducing the probability of these mistakes is by naming the variables in such a way that they accurately convey their meaning, for example:
 ```python
-def rx_power(tx_dbpower, distance, wavelength, dbgain_tx, dbgain_rx):
+def rx_power(tx_dbpower, dbgain_tx, dbgain_rx, distance, wavelength):
     return tx_dbpower + dbgain_tx+ dbgain_rx - 20*np.log10(4*np.pi*distance/wavelength)
 ```
 
 To speed up coding, a good naming approach should also be systematic. Observe that, in the above example, "tx" is sometimes at the beginning and other times at the end. Thus, a more appropriate naming would be as follows:
 ```python
-def rx_power(tx_dbpower, distance, wavelength, tx_dbgain, rx_dbgain):
+def rx_power(tx_dbpower, tx_dbgain, rx_dbgain, distance, wavelength):
     return tx_dbpower + tx_dbgain+ rx_dbgain - 20*np.log10(4*np.pi*distance/wavelength)
 ```
 
